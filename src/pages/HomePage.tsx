@@ -17,7 +17,7 @@ export default function HomePage() {
             <strong>{site.name}</strong> takes products from idea to production.
           </h1>
           <p className="hero__sub">
-            Full‑stack developer at{' '}
+            {site.role} at{' '}
             <a
               href="https://digibeat.com/"
               target="_blank"

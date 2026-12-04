@@ -36,7 +36,7 @@ export function getSeoForPath(url: string): SeoData {
   return {
     title:
       pathname === '/'
-        ? `${site.name} | Full-stack developer`
+        ? `${site.name} | ${site.role}`
         : `Page not found | ${site.name}`,
     description: site.description,
     canonical: `${site.url}/`,
@@ -59,7 +59,7 @@ export function getStructuredDataForPath(url: string) {
     name: site.name,
     url: `${site.url}/`,
     image: `${site.url}/img/pfp.jpg`,
-    jobTitle: 'Full Stack Developer',
+    jobTitle: site.role,
     email: `mailto:${site.email}`,
     address: {
       '@type': 'PostalAddress',
@@ -102,7 +102,7 @@ export function getStructuredDataForPath(url: string) {
             '@type': 'WebSite',
             '@id': `${site.url}/#website`,
             url: `${site.url}/`,
-            name: `${site.name} | Full-stack developer`,
+            name: `${site.name} | ${site.role}`,
             description: site.description,
             inLanguage: 'en',
             publisher: { '@id': `${site.url}/#person` },

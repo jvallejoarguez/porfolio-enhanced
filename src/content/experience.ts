@@ -9,7 +9,7 @@ export interface Job {
 export const jobs: Job[] = [
   {
     period: '2025 – now',
-    title: 'Full-stack developer',
+    title: 'Software Engineer',
     company: 'DigitalBeat',
     href: 'https://digibeat.com/',
     note: 'DB Games Grid and the Hard Rock Bet Mexico portal.',
