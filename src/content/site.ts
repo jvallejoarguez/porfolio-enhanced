@@ -15,5 +15,9 @@ export const site = {
       label: 'LinkedIn',
       href: 'https://linkedin.com/in/javier-vallejo-arguez',
     },
+    {
+      label: 'YouTube',
+      href: 'https://www.youtube.com/@jvallejodev',
+    },
   ],
 } as const;

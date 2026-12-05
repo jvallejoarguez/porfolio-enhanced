@@ -12,7 +12,7 @@ export const jobs: Job[] = [
     title: 'Software Engineer',
     company: 'DigitalBeat',
     href: 'https://digibeat.com/',
-    note: 'DB Games Grid and the Hard Rock Bet Mexico portal.',
+    note: 'DB Games Grid, the Hard Rock Bet Mexico portal, edge services and automation tools for the team.',
   },
   {
     period: '2024 – 2025',

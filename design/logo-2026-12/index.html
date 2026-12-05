@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JV mark — December 2026</title>
+    <style>
+      :root {
+        --bg: #17130f;
+        --text: #f3ead8;
+        --muted: #b5a893;
+        --line: rgba(243, 234, 216, 0.14);
+        --mustard: #f2b84b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 48px;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.5 -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      h1 {
+        font:
+          400 34px/1.1 Georgia,
+          serif;
+        margin: 0 0 6px;
+      }
+      p.lead {
+        color: var(--muted);
+        margin: 0 0 36px;
+        max-width: 60ch;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .card h2 {
+        font:
+          600 15px/1 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 0;
+        padding: 18px 20px 4px;
+      }
+      .card p {
+        margin: 0;
+        padding: 0 20px 16px;
+        color: var(--muted);
+        font-size: 13.5px;
+        min-height: 58px;
+      }
+      .stage {
+        display: grid;
+        place-items: center;
+        height: 230px;
+      }
+      .stage svg {
+        width: 150px;
+        height: 150px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .row > div {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 20px;
+      }
+      .light {
+        background: #f3ead8;
+        color: #17130f;
+      }
+      .dark {
+        background: #0f0c09;
+      }
+      .s16 {
+        width: 16px;
+        height: 16px;
+      }
+      .s24 {
+        width: 24px;
+        height: 24px;
+      }
+      .s40 {
+        width: 40px;
+        height: 40px;
+      }
+      .word {
+        font:
+          600 15px/1 -apple-system,
+          sans-serif;
+      }
+      .badge {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        background: var(--mustard);
+        color: #17130f;
+      }
+      .badge svg {
+        width: 28px;
+        height: 28px;
+      }
+      .pick {
+        outline: 2px solid var(--mustard);
+        outline-offset: -2px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JV mark</h1>
+    <p class="lead">
+      Candidates drawn on a 96-unit grid with one stroke weight, a shared cap
+      line and base line. Each is shown large, then at 40, 24 and 16 px on dark
+      and light, and as an app badge.
+    </p>
+    <div class="grid" id="grid"></div>
+    <script type="module">
+      import { marks } from './marks.js';
+      const grid = document.getElementById('grid');
+      for (const m of marks) {
+        const svg = (cls = '') =>
+          `<svg class="${cls}" viewBox="0 0 96 96" fill="currentColor" aria-hidden="true">${m.body}</svg>`;
+        grid.insertAdjacentHTML(
+          'beforeend',
+          `
+  <article class="card ${m.pick ? 'pick' : ''}">
+    <h2>${m.name}</h2><p>${m.note}</p>
+    <div class="stage">${svg()}</div>
+    <div class="row">
+      <div class="dark">${svg('s40')}${svg('s24')}${svg('s16')}<span class="word">Javier Vallejo</span></div>
+      <div class="light">${svg('s40')}${svg('s24')}${svg('s16')}<span class="badge">${svg()}</span></div>
+    </div>
+  </article>`,
+        );
+      }
+    </script>
+  </body>
+</html>

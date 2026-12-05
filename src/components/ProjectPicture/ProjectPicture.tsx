@@ -13,11 +13,16 @@ export default function ProjectPicture({
   eager = false,
   className,
 }: ProjectPictureProps) {
-  const isAvif = src.endsWith('.avif');
+  // A smaller modern format is offered first, with the original behind it.
+  const type = src.endsWith('.avif')
+    ? 'image/avif'
+    : src.endsWith('.webp')
+      ? 'image/webp'
+      : null;
 
   return (
     <picture className={className}>
-      {isAvif && <source srcSet={src} type="image/avif" />}
+      {type && src !== fallback && <source srcSet={src} type={type} />}
       <img
         src={fallback}
         alt={alt}

@@ -5,18 +5,28 @@ import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProjectPage from './pages/ProjectPage';
 import Seo from './components/Seo/Seo';
+import Experience from './experience/Experience';
+import { experience } from './experience/store';
 
 function ScrollManager() {
   const location = useLocation();
 
   useEffect(() => {
+    // Lenis owns the scroll position when it is running, so go through it.
+    const { lenis } = experience;
+
     if (location.hash) {
       const target = document.getElementById(location.hash.slice(1));
-      target?.scrollIntoView();
+      if (target && lenis) {
+        // Lenis still has the last page's height, and would stop there.
+        lenis.resize();
+        lenis.scrollTo(target, { immediate: true, force: true });
+      } else target?.scrollIntoView();
       return;
     }
 
-    window.scrollTo({ top: 0 });
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo({ top: 0 });
   }, [location.pathname, location.hash]);
 
   return null;
@@ -30,6 +40,7 @@ function App() {
       </a>
       <Seo />
       <ScrollManager />
+      <Experience />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/work/:slug" element={<ProjectPage />} />

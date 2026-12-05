@@ -1,10 +1,12 @@
 # Javier Vallejo portfolio
 
-A content-first portfolio for Javier Vallejo, a full-stack developer based in La Línea de la Concepción and working in Gibraltar. The site is built with React, TypeScript, Vite, and Tailwind CSS, with static pre-rendering for the homepage and every project case study.
+The portfolio of Javier Vallejo, a software engineer based in La Línea de la Concepción and working in Gibraltar. The home page is staged on a desk of hardware modelled in code: a laptop types out an interface and the display runs it, a small studio box stands in for the server, four phones play a real round of El Impostor for real time, and the projects fill the display. On a phone each chapter is framed upright, close on one object, like a vertical video. The content itself is plain pre-rendered HTML. Built with React, TypeScript and Vite, with Three.js (React Three Fiber) for the scene, GSAP for scroll-driven animation and Lenis for smooth scrolling.
 
 ## What is included
 
-- Homepage with three featured projects, work history, and a compact archive
+- Homepage with no header: three scroll-driven chapters, a project list shown on the scene's monitor, an about section and contact
+- The scene (`src/experience/`): `kit.ts` holds the shapes, textures and studio lighting, `computer.ts` builds the room and the hardware, `screens.ts` paints the screens, `Scene.tsx` animates it; it degrades by device and honours reduced motion
+- A renderer debug panel, opened from the footer
 - Dedicated, shareable case-study routes under `/work/:slug/`
 - Pre-rendered HTML, route-specific metadata, structured data, and sitemap entries
 - Accessible keyboard navigation, persistent project actions, reduced-motion support, and responsive layouts
@@ -33,6 +35,7 @@ npm run test:run      # Vitest and Testing Library
 npm run build         # Client build, SSR build, and static pre-render
 npm run test:e2e      # Playwright and axe accessibility checks
 npm run check:links   # External portfolio link validation
+npm run images        # Rebuild the scene's small images after changing a project picture
 npm run validate      # Lint, unit tests, and production build
 ```
 
@@ -89,6 +92,7 @@ Vercel serves the `dist` directory produced by `npm run build`. Security and cac
 
 - Add controlled performance measurements when a comparable baseline and test definition are available.
 - Run `npm run check:links` before publishing content updates.
+- Run `npm run images` after changing a project picture: the 3D scene loads small copies from `public/img/scene`, not the full-size files.
 - Keep project outcomes and current-role dates fresh.
 - Run `npm audit` and update dependencies deliberately; major framework migrations should remain separate from content changes.
 - Update the CV whenever experience content materially changes.

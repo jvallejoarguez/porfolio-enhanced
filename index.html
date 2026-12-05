@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260930" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261205" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#17130f" />
+    <meta name="theme-color" content="#0a0a0b" />
 
     <title>Javier Vallejo | Software Engineer</title>
     <meta
@@ -38,10 +38,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Javier Vallejo | Software Engineer"
-    />
+    <meta name="twitter:title" content="Javier Vallejo | Software Engineer" />
     <meta
       name="twitter:description"
       content="Software Engineer in Gibraltar. I work on DB Games Grid, the game catalogue on the Hard Rock Bet Mexico casino, and build web apps on the side."
@@ -52,6 +49,29 @@
     />
 
     <!--app-structured-data-->
+
+    <!-- Decides how the first paint looks before any of it happens: `js`
+         switches on the scripted layout, `motion` hides what will animate
+         in, and `booting` shows the boot screen once per visit. If the app
+         never starts, the hidden content is shown again. -->
+    <script>
+      (function () {
+        var c = document.documentElement.classList;
+        c.add('js');
+        if (
+          window.matchMedia &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          c.add('motion');
+          try {
+            if (!sessionStorage.getItem('booted')) c.add('booting');
+          } catch (e) {}
+        }
+        setTimeout(function () {
+          if (!window.__app) c.remove('motion', 'booting');
+        }, 6000);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -6,7 +6,10 @@ export default defineConfig({
   plugins: [react()],
   define: {
     __UPDATED__: JSON.stringify(
-      new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
+      new Date().toLocaleDateString('en-GB', {
+        month: 'long',
+        year: 'numeric',
+      }),
     ),
   },
   build: {

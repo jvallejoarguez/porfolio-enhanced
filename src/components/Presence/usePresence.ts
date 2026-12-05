@@ -117,7 +117,7 @@ export function usePresence() {
     ws.send(JSON.stringify({ type: 'move', ...next }));
   }, []);
 
-  // Positions are fractions of the diagram's box; null hides the pointer.
+  // Positions are fractions of the viewport; null hides the pointer.
   const move = useCallback(
     (x: number | null, y: number | null) => {
       pending.current = { x, y };

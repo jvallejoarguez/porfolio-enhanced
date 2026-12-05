@@ -17,7 +17,7 @@ describe('portfolio routes', () => {
     renderRoute('/');
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /^Javier Vallejo takes/ }),
+      screen.getByRole('heading', { level: 1, name: 'Javier Vallejo' }),
     ).toBeInTheDocument();
     const work = screen.getByRole('region', { name: 'Work' });
     expect(within(work).getAllByRole('listitem')).toHaveLength(projects.length);

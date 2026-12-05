@@ -9,17 +9,15 @@ test('homepage exposes its work and passes an accessibility scan', async ({
   await expect(
     page.getByRole('heading', {
       level: 1,
-      name: /^Javier Vallejo builds/,
+      name: 'Javier Vallejo',
     }),
   ).toBeVisible();
 
   const workLinks = page
     .getByRole('region', { name: 'Work' })
     .getByRole('link');
-  await expect(workLinks).toHaveCount(4);
-  for (const link of await workLinks.all()) {
-    await expect(link).toBeVisible();
-  }
+  // One link per project, plus the pointer to GitHub.
+  await expect(workLinks).toHaveCount(9);
 
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);

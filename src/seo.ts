@@ -74,8 +74,10 @@ export function getStructuredDataForPath(url: string) {
     knowsAbout: [
       'TypeScript',
       'JavaScript',
-      'Svelte',
+      'Web Components',
       'React',
+      'Swift',
+      'Godot',
       'Node.js',
       'PostgreSQL',
       'Cloudflare Workers',

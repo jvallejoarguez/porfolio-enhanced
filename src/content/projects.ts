@@ -20,6 +20,7 @@ export interface Project {
   /** Show the screenshot at its own size instead of stretching it to fit. */
   compact?: boolean;
   stack: string[];
+  /** Public places to see it. Empty for work that only exists privately. */
   links: ProjectLink[];
   sections: { heading: string; text: string }[];
 }
@@ -31,19 +32,19 @@ export const projects: Project[] = [
     year: '2025 – now',
     line: 'The game catalogue on the Hard Rock Bet Mexico casino.',
     intro:
-      'DB Games Grid is the part of an online casino where you search, filter and open games. It’s a Svelte 5 web component that DigitalBeat adds to portals running on Playtech, with a configuration per brand. I took it over around version 1.4 and have been its main developer since. It’s on 2.7.1 now.',
-    image: '/img/hardrockbet-casino.jpg',
-    fallbackImage: '/img/hardrockbet-casino.jpg',
+      'DB Games Grid is the part of an online casino where you search, filter and open games. It’s a set of web components that DigitalBeat adds to portals running on Playtech, with a configuration per brand. I took it over around version 1.4 and have been its main developer since. It’s on version 3 now.',
+    image: '/img/db-games-grid.webp',
+    fallbackImage: '/img/db-games-grid.jpg',
     imageAlt:
-      'Hard Rock Bet Mexico casino page with the portal header, category filters and a grid of game tiles',
+      'Casino page with three promotion banners, a row of category filters and a grid of game tiles',
     imageCaption:
-      'The Hard Rock Bet Mexico casino, 22 September 2026. The grid and the portal around it are my work; the game art belongs to the studios.',
+      'The Hard Rock Bet Mexico casino on 22 September 2026, without the portal header. The grid is my work; the game art belongs to the studios.',
     color: 'var(--blue)',
     layout: 'wide',
     stack: [
-      'Svelte 5',
       'TypeScript',
       'Web Components',
+      'Vite',
       'Playtech APIs',
       'WebSockets',
     ],
@@ -62,11 +63,56 @@ export const projects: Project[] = [
       },
       {
         heading: 'Keeping it light',
-        text: 'The grid has to stay smooth on low-end phones. The tiles share one set of timers and caches, visual updates wait for the next animation frame, and only what’s on screen gets rendered. The whole component, Svelte runtime and styles included, is one 141 KB script: 46 KB gzipped.',
+        text: 'The grid has to stay smooth on low-end phones. The tiles share one set of timers and caches, visual updates wait for the next animation frame, and only what’s on screen gets rendered.',
+      },
+      {
+        heading: 'Taking the framework out',
+        text: 'Versions 1 and 2 were written in Svelte. For version 3 I rewrote the grid as framework-free TypeScript custom elements. The script went from 140.6 kB to 84.1 kB, and from 46.7 kB to 27.4 kB gzipped.',
       },
       {
         heading: 'What I can’t show',
         text: 'The code, client data and contracts are private, so this page only uses the public site.',
+      },
+    ],
+  },
+  {
+    slug: 'writ-in-water',
+    title: 'Writ in Water',
+    year: '2026 – now',
+    line: 'A dark-fantasy action roguelite, built in the open on YouTube.',
+    intro:
+      'Writ in Water is a small 2D action roguelite for PC: dark fantasy, moonlit pixel art, sword combat one room at a time, and builds that change how you fight. I’m making it in Godot and telling the story of how on my YouTube channel, in Spanish.',
+    image: '/img/writ-in-water.png',
+    fallbackImage: '/img/writ-in-water.png',
+    imageAlt:
+      'Pixel-art key art: a pale mask lying among the roots of a dark, moonlit forest',
+    imageCaption:
+      'The title key art, drawn at the game’s own 320 × 180 resolution.',
+    color: 'var(--coral)',
+    layout: 'wide',
+    stack: ['Godot 4', 'GDScript', 'Pixel art', 'Python tooling'],
+    links: [
+      {
+        label: 'Watch the most-viewed devlog',
+        href: 'https://youtu.be/cJJ62uArbOM',
+      },
+      {
+        label: 'YouTube channel',
+        href: 'https://www.youtube.com/@jvallejodev',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Where it is',
+        text: 'The current beta has five zones and 41 rooms, sword combat with card families that change the build, an inn called Lanternrest with its own cast, and credited sound.',
+      },
+      {
+        heading: 'How the project is run',
+        text: 'The repository has over a thousand commits, a numbered log of every design decision with the reason behind it, research notes, and a written handoff for each build.',
+      },
+      {
+        heading: 'In the open',
+        text: 'The first video is “Mi videojuego con IA no es slop (o eso intento)”: making a game with AI tools without letting them make it for me. I use AI for research, art and code support and say so; the design decisions and the playtesting are mine.',
       },
     ],
   },
@@ -125,7 +171,8 @@ export const projects: Project[] = [
       'Nosotros illustration: two chinchillas, one with a flower and one with a bow tie',
     color: 'var(--pink)',
     layout: 'half',
-    stack: ['Next.js', 'React', 'Hono', 'PostgreSQL', 'Drizzle', 'Zod'],
+    compact: true,
+    stack: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'Drizzle', 'Zod'],
     links: [
       {
         label: 'Watch the demo',
@@ -135,11 +182,74 @@ export const projects: Project[] = [
     sections: [
       {
         heading: 'How it’s built',
-        text: 'A Next.js frontend and a Hono API in one repository. They share Zod schemas and TypeScript types, so both sides agree on what the data looks like. The frontend is hosted; the API and PostgreSQL run on a server I look after, reached through a Cloudflare tunnel.',
+        text: 'A Next.js frontend and a Node.js API in one repository. They share Zod schemas and TypeScript types, so both sides agree on what the data looks like. The frontend is hosted; the API and PostgreSQL run on a server I look after, reached through a Cloudflare tunnel.',
       },
       {
         heading: 'Why self-hosted',
         text: 'It holds personal photos and memories, and I wanted that data on a machine I control.',
+      },
+    ],
+  },
+  {
+    slug: 'gym-recomp',
+    title: 'Gym Recomp',
+    year: '2026',
+    line: 'A native iPhone app for my own training plan, with no backend and no account.',
+    intro:
+      'Gym Recomp is a private iPhone app for my own training plan. It is native Swift: SwiftUI for the interface, SwiftData for storage, and HealthKit to read and write workouts. Everything stays on the phone.',
+    image: '/img/gym-recomp.webp',
+    fallbackImage: '/img/gym-recomp.png',
+    imageAlt:
+      'Gym Recomp app icon: a barbell under a rising blue bar chart, with a heartbeat line beneath',
+    imageCaption:
+      'The app icon. The app itself is private, so there is no link.',
+    color: 'var(--text)',
+    compact: true,
+    stack: ['Swift', 'SwiftUI', 'SwiftData', 'HealthKit'],
+    links: [],
+    sections: [
+      {
+        heading: 'One tap per set',
+        text: 'A workout runs on one screen with a total timer and a rest timer. Each set is a single tap, filled in from the last time, with quick changes for reps, weight and effort, and an undo.',
+      },
+      {
+        heading: 'Apple Health',
+        text: 'It reads cycling workouts, active energy, heart rate and body mass from HealthKit, and writes strength workouts back. If permission is denied it says so and carries on with manual check-ins.',
+      },
+      {
+        heading: 'Progression',
+        text: 'For each exercise it shows the last performance, a suggested next step, the best weight and reps, and an estimated one-rep max.',
+      },
+    ],
+  },
+  {
+    slug: 'morrow-lab',
+    title: 'Morrow Lab',
+    year: '2026',
+    line: 'Eleven front-end tickets to practise on, worked entirely in the browser.',
+    intro:
+      'Morrow Lab is a practice track I built for front-end developers. Each exercise opens as a ticket with an editor, a live preview and automated checks, all in the browser. The company, its tools and its data are invented.',
+    image: '/img/morrow-lab.webp',
+    fallbackImage: '/img/morrow-lab.jpg',
+    imageAlt:
+      'Morrow Lab workspace: a ticket on the left, a code editor in the middle, a live preview of a landing page on the right and a checks panel below',
+    imageCaption:
+      'The first exercise. The lab is private, so there is no link.',
+    color: 'var(--blue)',
+    stack: ['React', 'Vite', 'CodeMirror', 'Cloudflare D1', 'Drizzle'],
+    links: [],
+    sections: [
+      {
+        heading: 'Tickets that read like real work',
+        text: 'Every exercise has a reporter, a description, acceptance criteria and attachments. The harder ones start from a customer report with no technical detail, and part of the task is asking the right questions and writing down what is still unknown.',
+      },
+      {
+        heading: 'The workspace',
+        text: 'The editor holds the exercise files. The preview runs them at phone, tablet and desktop widths, with controls to act out the scenario. The checks open each scenario in a fresh hidden page and test the behaviour the ticket describes, not how the code was written.',
+      },
+      {
+        heading: 'Where the problems come from',
+        text: 'The tickets go from a landing page to an investigation into a broken sign-up: handoffs, tracking, state that has to survive a registration, navigation in a single-page app. Each is an independent reproduction with invented names, interfaces and data.',
       },
     ],
   },
