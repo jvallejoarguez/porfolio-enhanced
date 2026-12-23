@@ -31,8 +31,8 @@ export const projects: Project[] = [
     line: 'The game catalogue on the Hard Rock Bet Mexico casino.',
     intro:
       'DB Games Grid is the part of an online casino where you search, filter and open games. It’s a set of web components that DigitalBeat adds to portals running on Playtech, with a configuration per brand. I took it over around version 1.4 and have been its main developer since. It’s on version 3 now.',
-    image: '/img/db-games-grid.webp',
-    fallbackImage: '/img/db-games-grid.jpg',
+    image: '/img/games-grid-mockup.webp',
+    fallbackImage: '/img/games-grid-mockup.jpg',
     imageAlt:
       'Casino page with three promotion banners, search, studio and category filters, a row of new games with live tables, and a row of jackpots',
     imageCaption:

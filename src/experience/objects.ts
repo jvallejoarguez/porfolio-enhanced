@@ -352,7 +352,7 @@ export function build(scene: THREE.Scene) {
       g,
       W,
       H,
-      image('/img/db-games-grid.webp'),
+      image('/img/games-grid-mockup.webp'),
       [0, Y, 0.004],
       0.02,
     );

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const publicDir = join(root, 'public');
-const PAGE = ['db-games-grid.jpg', 'morrow-lab.jpg', 'writ-in-water.jpg'];
+const PAGE = ['games-grid-mockup.jpg', 'morrow-lab.jpg', 'writ-in-water.jpg'];
 
 const mime = (file) =>
   ({ '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' })[

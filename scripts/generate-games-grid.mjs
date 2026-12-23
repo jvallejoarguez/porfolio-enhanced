@@ -1,4 +1,4 @@
-// Renders scripts/games-grid/games-grid.html to public/img/db-games-grid.jpg.
+// Renders scripts/games-grid/games-grid.html to public/img/games-grid-mockup.jpg.
 // Needs a GPU. Run `npm run images` afterwards for the WebP copies.
 import { chromium } from '@playwright/test';
 import { dirname, join } from 'node:path';
@@ -23,7 +23,7 @@ await page.route('http://grid.localhost/**', (route) =>
 await page.goto('http://grid.localhost/scripts/games-grid/games-grid.html');
 await page.waitForSelector('body[data-ready]', { timeout: 60_000 });
 await page.screenshot({
-  path: process.argv[2] ?? join(root, 'public/img/db-games-grid.jpg'),
+  path: process.argv[2] ?? join(root, 'public/img/games-grid-mockup.jpg'),
   type: 'jpeg',
   quality: 88,
 });
