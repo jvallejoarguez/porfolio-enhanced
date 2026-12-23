@@ -363,7 +363,7 @@ def generate() -> None:
         "El Impostor",
         [("Play it", "https://juegoimpostor.app/"), ("Source code", "https://github.com/jvallejoarguez/el_Impostor")],
         "React, JavaScript, Cloudflare Workers, Durable Objects, WebSockets",
-        "Party game in Spanish for 3 to 16 people on their phones, no account needed. The server runs every round and only sends the secret word to players who should have it. If someone's phone locks mid-game they can rejoin. Has over 120 automated tests.",
+        "Party game in Spanish for 3 to 16 people on their phones, no account needed. People finish over 1,000 games a month, and it got more than 100,000 Google impressions in seven months at an average position of 7. The server runs every round and only sends the secret word to players who should have it. Has over 120 automated tests.",
     )
     add_project(
         document,
@@ -379,7 +379,7 @@ def generate() -> None:
         "Writ in Water",
         [("Devlog", "https://youtu.be/cJJ62uArbOM")],
         "Godot 4, GDScript, Python",
-        "2D action roguelike for PC with devlogs on YouTube. The beta has five zones and 41 rooms, and I've logged 163 design decisions with the reason for each.",
+        "2D action roguelike for PC. The first five devlogs got over 160,000 YouTube views in a month. Five zones and 41 rooms so far.",
     )
     add_project(
         document,
