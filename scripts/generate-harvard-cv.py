@@ -245,10 +245,10 @@ def generate() -> None:
     section.footer_distance = Inches(0.25)
 
     properties = document.core_properties
-    properties.title = "Javier Vallejo - Full Stack Developer CV"
+    properties.title = "Javier Vallejo - Software Engineer CV"
     properties.subject = "CV"
     properties.author = "Javier Vallejo"
-    properties.keywords = "Full Stack Developer, Svelte, TypeScript, React, Web Platforms"
+    properties.keywords = "Software Engineer, TypeScript, Web Components, React, Web Platforms"
 
     normal = document.styles["Normal"]
     normal.font.name = FONT
@@ -273,7 +273,7 @@ def generate() -> None:
     title = document.add_paragraph()
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     set_paragraph_spacing(title, after=1)
-    set_run_font(title.add_run("FULL-STACK DEVELOPER"), 10, bold=True)
+    set_run_font(title.add_run("SOFTWARE ENGINEER"), 10, bold=True)
 
     contact = document.add_paragraph()
     contact.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -304,26 +304,27 @@ def generate() -> None:
     set_paragraph_spacing(profile, after=0.5, line=1.03)
     set_run_font(
         profile.add_run(
-            "Full-stack developer at DigitalBeat in Gibraltar. I own DB Games Grid, the Svelte 5 casino catalogue used across several brands, and built the Hard Rock Bet Mexico portal around it. Outside work I build real-time and self-hosted web apps."
+            "I'm a software engineer at DigitalBeat in Gibraltar and the main developer of DB Games Grid, the game catalogue on Hard Rock Bet Mexico and five other casinos. I started there in web operations and moved to engineering after a year. In my own time I've shipped a multiplayer party game, and I'm making a roguelike in public on YouTube."
         ),
         9.5,
     )
 
     add_section_heading(document, "Experience")
     add_company(document, "DigitalBeat LTD", "Gibraltar", "Apr 2024 - Present")
-    add_role(document, "Full Stack Developer", "May 2025 - Present")
+    add_role(document, "Software Engineer", "May 2025 - Present")
     for point in [
-        "Own DB Games Grid, a Svelte 5 web component for game search, favorites, jackpots, and live tables. Took it over at version 1.4 and have led it through the 2.x releases (currently 2.7.1).",
-        "Built the Hard Rock Bet Mexico portal shell across casino, live casino, sportsbook, and promotions: route handling, custom mobile navigation, and authentication-aware content.",
-        "Kept the whole component, including the Svelte runtime and styles, to one 46 KB gzipped script; shared timers and caches, scheduled visual updates by frame, and limited rendering to visible content for lower-end phones.",
-        "Adapted the component for NorthStar, 888, RoyalsCasino, Galera.bet, and Brasilbet with each brand's product and design teams.",
+        "Main developer of DB Games Grid since version 1.4; it's now on version 3. It's where players search, filter and open games, with favourites, jackpots and live tables that update over WebSockets.",
+        "Rewrote it from Svelte to plain TypeScript custom elements for version 3. The script went from 46.7 kB to 27.4 kB gzipped (-41%).",
+        "Kept it smooth on low-end phones: tiles share one set of timers and caches, and only what's on screen gets rendered.",
+        "The same build runs on six brands: Hard Rock Bet Mexico, NorthStar Bets, 888 (Arabic), RoyalsCasino, Galera.bet and Brasilbet.",
+        "Built the Hard Rock Bet Mexico portal around the grid, including routing and theming before first paint, the mobile navigation, content that changes on login, and the hand-off between casino and sportsbook.",
+        "Wrote Cloudflare Workers that build product cards from a data feed ahead of time. If the feed goes down, visitors still get the last good copy. Also wrote automation tools the team uses every day.",
     ]:
         add_bullet(document, bullet_num_id, point)
 
     add_role(document, "Web Operations Executive", "Apr 2024 - May 2025")
     for point in [
-        "Built responsive HTML, CSS, and JavaScript campaign pages and brand content in Playtech CMS.",
-        "Handled cross-browser QA, production troubleshooting, content versioning, and releases.",
+        "Built campaign pages in Playtech CMS, tested them across browsers, handled releases and fixed what broke in production.",
     ]:
         add_bullet(document, bullet_num_id, point)
 
@@ -332,7 +333,7 @@ def generate() -> None:
     add_bullet(
         document,
         bullet_num_id,
-        "Turned the hotel's physical Wall of Fame into a touchscreen web experience with HTML, CSS, JavaScript, and AroSuite, adapted to several display sizes.",
+        "Turned the hotel's physical Wall of Fame into a touchscreen web app that runs on several display sizes.",
     )
 
     add_company(document, "Informática CR", "Spain (Remote)", "Sep 2023 - Dec 2023")
@@ -340,7 +341,7 @@ def generate() -> None:
     add_bullet(
         document,
         bullet_num_id,
-        "Built a WordPress ticket and receipt system for a printing business, with customer accounts, print requests, PDF generation, and document history.",
+        "Built a WordPress system for a printing business: customers log in, request prints and get their receipts as PDFs.",
     )
 
     add_section_heading(document, "Education")
@@ -360,27 +361,48 @@ def generate() -> None:
         document,
         bullet_num_id,
         "El Impostor",
-        [
-            ("Live product", "https://juegoimpostor.app/"),
-            ("Source code", "https://github.com/jvallejoarguez/el_Impostor"),
-        ],
-        "React, TypeScript, Cloudflare Workers, Durable Objects, WebSockets",
-        "Social deduction game for 3-16 players. One Durable Object per room owns the game state, secret roles go only to the right player, and players can rejoin after a dropped connection.",
+        [("Play it", "https://juegoimpostor.app/"), ("Source code", "https://github.com/jvallejoarguez/el_Impostor")],
+        "React, JavaScript, Cloudflare Workers, Durable Objects, WebSockets",
+        "Party game in Spanish for 3 to 16 people on their phones, no account needed. The server runs every round and only sends the secret word to players who should have it. If someone's phone locks mid-game they can rejoin. Has over 120 automated tests.",
+    )
+    add_project(
+        document,
+        bullet_num_id,
+        "iCloud Passwords+",
+        [("Source code", "https://github.com/jvallejoarguez/icloud-passwords-plus")],
+        "JavaScript, browser extensions, native messaging, MCP",
+        "Patch that fixes Apple's password extension on Brave and Chrome and gives it a native-looking popup. It generates strong passwords locally, and its MCP server lets AI agents sign in to a site without seeing the password.",
+    )
+    add_project(
+        document,
+        bullet_num_id,
+        "Writ in Water",
+        [("Devlog", "https://youtu.be/cJJ62uArbOM")],
+        "Godot 4, GDScript, Python",
+        "2D action roguelike for PC with devlogs on YouTube. The beta has five zones and 41 rooms, and I've logged 163 design decisions with the reason for each.",
     )
     add_project(
         document,
         bullet_num_id,
         "Nosotros",
-        [("Private demo", "https://youtube.com/shorts/zm5x7qSL5IQ")],
-        "Next.js, Hono, PostgreSQL, Drizzle, Cloudflare",
-        "Installable app for two people with shared calendars, photos, and lists. Next.js frontend and Hono API, with PostgreSQL on a self-hosted server behind a Cloudflare tunnel.",
+        [("Demo", "https://youtube.com/shorts/zm5x7qSL5IQ")],
+        "Next.js, TypeScript, Hono, PostgreSQL, Drizzle, Zod",
+        "Private app for two: shared calendar, photos and lists that sync live. The API and database run on my own server.",
+    )
+    add_project(
+        document,
+        bullet_num_id,
+        "Morrow Lab",
+        [],
+        "React, Vite, CodeMirror, Cloudflare D1, Drizzle",
+        "Eleven front-end exercises written like real work tickets, with an in-browser editor, live preview and automated checks.",
     )
 
     add_section_heading(document, "Technical Skills")
     add_label_line(
         document,
         "Languages and frameworks",
-        "TypeScript, JavaScript, Svelte 5, React, Next.js, Web Components, HTML, CSS, Python",
+        "TypeScript, JavaScript, Web Components, React, Next.js, Svelte, Three.js, HTML, CSS, Python, Swift",
     )
     add_label_line(
         document,
@@ -389,8 +411,8 @@ def generate() -> None:
     )
     add_label_line(
         document,
-        "Infrastructure and tooling",
-        "Cloudflare Workers, Durable Objects, Vercel, Docker, AWS, Git, Vite, Playwright, Vitest",
+        "Infrastructure and tools",
+        "Cloudflare Workers, Durable Objects, WebSockets, MCP, Vercel, Docker, AWS, Vite, Playwright, Vitest",
     )
     add_label_line(
         document,

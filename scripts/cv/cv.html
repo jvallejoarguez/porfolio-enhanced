@@ -105,10 +105,11 @@
 
     <h2>Profile</h2>
     <p>
-      Software Engineer at DigitalBeat in Gibraltar. I own DB Games Grid, the
-      Svelte 5 casino catalogue used across several brands, and built the Hard
-      Rock Bet Mexico portal around it. Outside work I build real-time and
-      self-hosted web apps.
+      I'm a software engineer at DigitalBeat in Gibraltar and the main developer
+      of DB Games Grid, the game catalogue on Hard Rock Bet Mexico and five
+      other casinos. I started there in web operations and moved to engineering
+      after a year. In my own time I've shipped a multiplayer party game, and
+      I'm making a roguelike in public on YouTube.
     </p>
 
     <h2>Experience</h2>
@@ -120,24 +121,31 @@
     </div>
     <ul>
       <li>
-        Own DB Games Grid, a Svelte 5 web component for game search, favorites,
-        jackpots, and live tables. Took it over at version 1.4 and have led it
-        through the 2.x releases (currently 2.7.1).
+        Main developer of DB Games Grid since version 1.4; it's now on version
+        3. It's where players search, filter and open games, with favourites,
+        jackpots and live tables that update over WebSockets.
       </li>
       <li>
-        Built the Hard Rock Bet Mexico portal shell across casino, live casino,
-        sportsbook, and promotions: route handling, custom mobile navigation,
-        and authentication-aware content.
+        Rewrote it from Svelte to plain TypeScript custom elements for version
+        3. The script went from 46.7 kB to 27.4 kB gzipped (-41%).
       </li>
       <li>
-        Kept the whole component, including the Svelte runtime and styles, to
-        one 46 KB gzipped script; shared timers and caches, scheduled visual
-        updates by frame, and limited rendering to visible content for lower-end
-        phones.
+        Kept it smooth on low-end phones: tiles share one set of timers and
+        caches, and only what's on screen gets rendered.
       </li>
       <li>
-        Adapted the component for NorthStar, 888, RoyalsCasino, Galera.bet, and
-        Brasilbet with each brand's product and design teams.
+        The same build runs on six brands: Hard Rock Bet Mexico, NorthStar Bets,
+        888 (Arabic), RoyalsCasino, Galera.bet and Brasilbet.
+      </li>
+      <li>
+        Built the Hard Rock Bet Mexico portal around the grid, including routing
+        and theming before first paint, the mobile navigation, content that
+        changes on login, and the hand-off between casino and sportsbook.
+      </li>
+      <li>
+        Wrote Cloudflare Workers that build product cards from a data feed ahead
+        of time. If the feed goes down, visitors still get the last good copy.
+        Also wrote automation tools the team uses every day.
       </li>
     </ul>
     <div class="row role">
@@ -145,12 +153,8 @@
     </div>
     <ul>
       <li>
-        Built responsive HTML, CSS, and JavaScript campaign pages and brand
-        content in Playtech CMS.
-      </li>
-      <li>
-        Handled cross-browser QA, production troubleshooting, content
-        versioning, and releases.
+        Built campaign pages in Playtech CMS, tested them across browsers,
+        handled releases and fixed what broke in production.
       </li>
     </ul>
 
@@ -161,9 +165,8 @@
     <div class="row role"><span>Web Developer Intern</span></div>
     <ul>
       <li>
-        Turned the hotel's physical Wall of Fame into a touchscreen web
-        experience with HTML, CSS, JavaScript, and AroSuite, adapted to several
-        display sizes.
+        Turned the hotel's physical Wall of Fame into a touchscreen web app that
+        runs on several display sizes.
       </li>
     </ul>
 
@@ -174,9 +177,8 @@
     <div class="row role"><span>Web Developer Intern</span></div>
     <ul>
       <li>
-        Built a WordPress ticket and receipt system for a printing business,
-        with customer accounts, print requests, PDF generation, and document
-        history.
+        Built a WordPress system for a printing business: customers log in,
+        request prints and get their receipts as PDFs.
       </li>
     </ul>
 
@@ -193,44 +195,78 @@
 
     <h2>Selected Projects</h2>
     <p class="project">
-      <b>El Impostor</b> |
-      <a href="https://juegoimpostor.app/">Live product</a> |
+      <b>El Impostor</b> | <a href="https://juegoimpostor.app/">Play it</a> |
       <a href="https://github.com/jvallejoarguez/el_Impostor">Source code</a> |
-      <i>React, TypeScript, Cloudflare Workers, Durable Objects, WebSockets</i>
+      <i>React, JavaScript, Cloudflare Workers, Durable Objects, WebSockets</i>
     </p>
     <ul>
       <li>
-        Social deduction game for 3-16 players. One Durable Object per room owns
-        the game state, secret roles go only to the right player, and players
-        can rejoin after a dropped connection.
+        Party game in Spanish for 3 to 16 people on their phones, no account
+        needed. The server runs every round and only sends the secret word to
+        players who should have it. If someone's phone locks mid-game they can
+        rejoin. Has over 120 automated tests.
+      </li>
+    </ul>
+    <p class="project">
+      <b>iCloud Passwords+</b> |
+      <a href="https://github.com/jvallejoarguez/icloud-passwords-plus"
+        >Source code</a
+      >
+      | <i>JavaScript, browser extensions, native messaging, MCP</i>
+    </p>
+    <ul>
+      <li>
+        Patch that fixes Apple's password extension on Brave and Chrome and
+        gives it a native-looking popup. It generates strong passwords locally,
+        and its MCP server lets AI agents sign in to a site without seeing the
+        password.
+      </li>
+    </ul>
+    <p class="project">
+      <b>Writ in Water</b> | <a href="https://youtu.be/cJJ62uArbOM">Devlog</a> |
+      <i>Godot 4, GDScript, Python</i>
+    </p>
+    <ul>
+      <li>
+        2D action roguelike for PC with devlogs on YouTube. The beta has five
+        zones and 41 rooms, and I've logged 163 design decisions with the reason
+        for each.
       </li>
     </ul>
     <p class="project">
       <b>Nosotros</b> |
-      <a href="https://youtube.com/shorts/zm5x7qSL5IQ">Private demo</a> |
-      <i>Next.js, Hono, PostgreSQL, Drizzle, Cloudflare</i>
+      <a href="https://youtube.com/shorts/zm5x7qSL5IQ">Demo</a> |
+      <i>Next.js, TypeScript, Hono, PostgreSQL, Drizzle, Zod</i>
     </p>
     <ul>
       <li>
-        Installable app for two people with shared calendars, photos, and lists.
-        Next.js frontend and Hono API, with PostgreSQL on a self-hosted server
-        behind a Cloudflare tunnel.
+        Private app for two: shared calendar, photos and lists that sync live.
+        The API and database run on my own server.
+      </li>
+    </ul>
+    <p class="project">
+      <b>Morrow Lab</b> | <i>React, Vite, CodeMirror, Cloudflare D1, Drizzle</i>
+    </p>
+    <ul>
+      <li>
+        Eleven front-end exercises written like real work tickets, with an
+        in-browser editor, live preview and automated checks.
       </li>
     </ul>
 
     <h2>Technical Skills</h2>
     <div class="skills">
       <p>
-        <b>Languages and frameworks:</b> TypeScript, JavaScript, Svelte 5,
-        React, Next.js, Web Components, HTML, CSS, Python
+        <b>Languages and frameworks:</b> TypeScript, JavaScript, Web Components,
+        React, Next.js, Svelte, Three.js, HTML, CSS, Python, Swift
       </p>
       <p>
         <b>Backend and data:</b> Node.js, Hono, FastAPI, PostgreSQL, Drizzle,
         Supabase
       </p>
       <p>
-        <b>Infrastructure and tooling:</b> Cloudflare Workers, Durable Objects,
-        Vercel, Docker, AWS, Git, Vite, Playwright, Vitest
+        <b>Infrastructure and tools:</b> Cloudflare Workers, Durable Objects,
+        WebSockets, MCP, Vercel, Docker, AWS, Vite, Playwright, Vitest
       </p>
       <p>
         <b>Certifications:</b> JavaScript Algorithms and Data Structures
