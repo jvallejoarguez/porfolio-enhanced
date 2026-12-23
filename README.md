@@ -94,6 +94,7 @@ Vercel serves the `dist` directory produced by `npm run build`. Security and cac
 - Run `npm run check:links` before publishing content updates.
 - Run `npm run images` after changing a project picture: the desk and the project pages load the WebP copies.
 - Run `node scripts/generate-og.mjs` with the dev server up after changing the desk, so the share image matches it.
+- Run `node scripts/generate-icons.mjs` after changing `public/favicon.svg`, so `favicon.ico` and `apple-touch-icon.png` match it.
 - Keep project outcomes and current-role dates fresh.
 - Run `npm audit` and update dependencies deliberately; major framework migrations should remain separate from content changes.
 - Update the CV whenever experience content materially changes.
