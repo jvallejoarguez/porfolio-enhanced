@@ -18,6 +18,6 @@ describe('project content', () => {
     const unlinked = projects
       .filter((project) => project.links.length === 0)
       .map((project) => project.slug);
-    expect(unlinked).toEqual(['gym-recomp', 'morrow-lab']);
+    expect(unlinked).toEqual(['morrow-lab']);
   });
 });

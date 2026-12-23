@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import App from './App';
@@ -13,17 +13,24 @@ function renderRoute(route: string) {
 }
 
 describe('portfolio routes', () => {
-  it('renders the homepage with every project in the work list', () => {
+  it('renders the homepage with every project, about and contact', () => {
     renderRoute('/');
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Javier Vallejo' }),
     ).toBeInTheDocument();
-    const work = screen.getByRole('region', { name: 'Work' });
-    expect(within(work).getAllByRole('listitem')).toHaveLength(projects.length);
+    for (const { title, slug } of projects) {
+      expect(
+        screen.getByRole('link', { name: `See how it’s made: ${title}` }),
+      ).toHaveAttribute('href', `/work/${slug}/`);
+    }
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/jvallejoarguez',
+    );
     expect(
-      within(work).getByRole('link', { name: /on GitHub/ }),
-    ).toHaveAttribute('href', 'https://github.com/jvallejoarguez');
+      screen.getByRole('link', { name: 'Download my CV' }),
+    ).toHaveAttribute('href', '/javier-vallejo-cv.pdf');
   });
 
   it('renders the flagship case study and client reference', () => {

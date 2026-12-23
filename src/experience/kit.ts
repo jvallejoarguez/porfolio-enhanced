@@ -131,73 +131,6 @@ export function soften<T extends THREE.MeshStandardMaterial>(
   return material;
 }
 
-/**
- * A path on the table through the given (x, z) points: straight runs joined
- * by rounded corners, like a trace on a circuit board.
- */
-export function trace(
-  points: [x: number, z: number][],
-  y: number,
-  radius: number,
-): THREE.CurvePath<THREE.Vector3> {
-  const path = new THREE.CurvePath<THREE.Vector3>();
-  const corner = points.map(([x, z]) => new THREE.Vector3(x, y, z));
-  let from = corner[0];
-  for (let i = 1; i < corner.length; i++) {
-    const here = corner[i];
-    const next = corner[i + 1];
-    if (!next) {
-      path.add(new THREE.LineCurve3(from, here));
-      break;
-    }
-    const before = here.clone().sub(from);
-    const after = next.clone().sub(here);
-    const r = Math.min(radius, before.length() / 2, after.length() / 2);
-    const enter = here.clone().addScaledVector(before.normalize(), -r);
-    const leave = here.clone().addScaledVector(after.normalize(), r);
-    path.add(new THREE.LineCurve3(from, enter));
-    path.add(new THREE.QuadraticBezierCurve3(enter, here, leave));
-    from = leave;
-  }
-  return path;
-}
-
-/** A flat strip of the given width laid along a curve on the table. */
-export function ribbon(
-  curve: THREE.Curve<THREE.Vector3>,
-  width: number,
-  segments = 96,
-): THREE.BufferGeometry {
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const index: number[] = [];
-  const point = new THREE.Vector3();
-  const tangent = new THREE.Vector3();
-  for (let i = 0; i <= segments; i++) {
-    const t = i / segments;
-    curve.getPointAt(t, point);
-    curve.getTangentAt(t, tangent);
-    const length = Math.hypot(tangent.x, tangent.z) || 1;
-    const x = ((-tangent.z / length) * width) / 2;
-    const z = ((tangent.x / length) * width) / 2;
-    positions.push(point.x - x, point.y, point.z - z);
-    positions.push(point.x + x, point.y, point.z + z);
-    uvs.push(t, 0, t, 1);
-    if (i < segments) {
-      const a = i * 2;
-      index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-    }
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute(
-    'position',
-    new THREE.Float32BufferAttribute(positions, 3),
-  );
-  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(index);
-  return geometry;
-}
-
 /** The JV mark, `size` across its 96-unit square, centred, facing +z. */
 export function markGeometry(size: number): THREE.BufferGeometry {
   const shapes = new SVGLoader()
@@ -210,18 +143,6 @@ export function markGeometry(size: number): THREE.BufferGeometry {
   geometry.translate(-48, -48, 0);
   geometry.scale(size / 96, -size / 96, 1);
   return geometry;
-}
-
-/** A small repeatable random source, so the textures look the same each visit. */
-function random(seed: number) {
-  let state = seed;
-  return () => {
-    state |= 0;
-    state = (state + 0x6d2b79f5) | 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 function canvas(width: number, height: number) {
@@ -238,50 +159,9 @@ function texture(element: HTMLCanvasElement, color = true) {
   return map;
 }
 
-/** Dark oak for the table: long straight grain, drawn once. */
-export function oakTexture(): THREE.CanvasTexture {
-  const { element, context: c } = canvas(2048, 1024);
-  const next = random(7);
-  c.fillStyle = '#3a2c22';
-  c.fillRect(0, 0, 2048, 1024);
-  // Broad bands of lighter and darker boards first, then the fine grain.
-  for (let i = 0; i < 26; i++) {
-    const y = next() * 1024;
-    const band = c.createLinearGradient(0, y - 40, 0, y + 40);
-    const tone = next() > 0.5 ? '255, 214, 170' : '0, 0, 0';
-    band.addColorStop(0, `rgba(${tone}, 0)`);
-    band.addColorStop(0.5, `rgba(${tone}, ${0.03 + next() * 0.05})`);
-    band.addColorStop(1, `rgba(${tone}, 0)`);
-    c.fillStyle = band;
-    c.fillRect(0, y - 40, 2048, 80);
-  }
-  for (let i = 0; i < 900; i++) {
-    const y = next() * 1024;
-    const sway = 1 + next() * 5;
-    const length = 300 + next() * 1700;
-    const start = next() * (2048 - length * 0.4) - length * 0.3;
-    const phase = next() * Math.PI * 2;
-    c.strokeStyle =
-      next() > 0.45
-        ? `rgba(0, 0, 0, ${0.05 + next() * 0.16})`
-        : `rgba(255, 220, 180, ${0.02 + next() * 0.06})`;
-    c.lineWidth = 0.6 + next() * 1.4;
-    c.beginPath();
-    for (let x = 0; x <= length; x += 48) {
-      const wave = Math.sin(phase + (start + x) * 0.004) * sway;
-      if (x === 0) c.moveTo(start + x, y + wave);
-      else c.lineTo(start + x, y + wave);
-    }
-    c.stroke();
-  }
-  const map = texture(element);
-  map.wrapS = map.wrapT = THREE.RepeatWrapping;
-  return map;
-}
-
 /**
  * The legends printed on a keyboard, as a transparent sheet to lay over the
- * key tops. `keys` are [x, z, width, depth] in key units, as in computer.ts.
+ * key tops. `keys` are [x, z, width, depth] in key units, left to right, row by row.
  */
 export function legendTexture(
   keys: readonly (readonly number[])[],
@@ -307,122 +187,9 @@ export function legendTexture(
     const label = labels[index];
     if (!label) return;
     const small = label.length > 1 || depth < 1 || /[^A-Z0-9]/.test(label);
-    c.font = `500 ${Math.round(unit * (small ? 0.24 : 0.34))}px -apple-system, "Inter Variable", "Segoe UI", sans-serif`;
+    c.font = `500 ${Math.round(unit * (small ? 0.24 : 0.34))}px Archivo, sans-serif`;
     c.fillText(label, x * unit, z * unit + unit * 0.02);
   });
-  return texture(element);
-}
-
-/** A soft diagonal highlight, the kind a window leaves on a sheet of glass. */
-export function sheenTexture(): THREE.CanvasTexture {
-  const { element, context: c } = canvas(256, 256);
-  const glare = c.createLinearGradient(0, 0, 256, 200);
-  glare.addColorStop(0, 'rgba(255, 255, 255, 0.11)');
-  glare.addColorStop(0.42, 'rgba(255, 255, 255, 0.035)');
-  glare.addColorStop(0.44, 'rgba(255, 255, 255, 0)');
-  glare.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  c.fillStyle = glare;
-  c.fillRect(0, 0, 256, 256);
-  return texture(element);
-}
-
-/**
- * The back wall, painted with the light that falls on it: a soft pool from
- * above, and late sun through a window somewhere off to the left.
- * `width` and `height` are the wall's size; the window is placed in the
- * same units, measured from the wall's bottom left corner.
- */
-export function wallTexture(
-  width: number,
-  height: number,
-): THREE.CanvasTexture {
-  const { element, context: c } = canvas(2048, 1024);
-  const sx = 2048 / width;
-  const sy = 1024 / height;
-  c.fillStyle = '#09090b';
-  c.fillRect(0, 0, 2048, 1024);
-
-  const pool = c.createRadialGradient(1060, 560, 30, 1060, 560, 900);
-  pool.addColorStop(0, 'rgba(196, 204, 226, 0.26)');
-  pool.addColorStop(0.5, 'rgba(150, 158, 184, 0.1)');
-  pool.addColorStop(1, 'rgba(120, 126, 150, 0)');
-  c.fillStyle = pool;
-  c.fillRect(0, 0, 2048, 1024);
-
-  // The window: four panes, leaning with the angle of the sun. Each is
-  // stamped many times a little apart, which is what softens its edges.
-  const sun = canvas(1024, 512);
-  const k = 0.5;
-  const p = sun.context;
-  p.globalCompositeOperation = 'lighter';
-  p.fillStyle = 'rgba(255, 255, 255, 0.0205)';
-  const left = 19.5;
-  const bottom = 5.2;
-  const pane = [3.1, 3.3];
-  const gap = 0.42;
-  const lean = 0.42;
-  for (let i = 0; i < 49; i++) {
-    const dx = ((i % 7) - 3) * 2.6;
-    const dy = (Math.floor(i / 7) - 3) * 2.6;
-    for (let column = 0; column < 2; column++) {
-      for (let row = 0; row < 2; row++) {
-        const x = left + column * (pane[0] + gap);
-        const y = bottom + row * (pane[1] + gap);
-        const corner = (px: number, py: number): [number, number] => [
-          (px + (py - bottom) * lean) * sx * k + dx,
-          (height - py) * sy * k + dy,
-        ];
-        p.beginPath();
-        p.moveTo(...corner(x, y));
-        p.lineTo(...corner(x + pane[0], y));
-        p.lineTo(...corner(x + pane[0], y + pane[1]));
-        p.lineTo(...corner(x, y + pane[1]));
-        p.fill();
-      }
-    }
-  }
-  // Tint it the colour of late sun, then lay it on the wall.
-  p.globalCompositeOperation = 'source-in';
-  p.fillStyle = '#ffd2a3';
-  p.fillRect(0, 0, 1024, 512);
-  c.globalAlpha = 0.2;
-  c.globalCompositeOperation = 'lighter';
-  c.imageSmoothingQuality = 'high';
-  c.drawImage(sun.element, 0, 0, 2048, 1024);
-  c.globalAlpha = 1;
-  c.globalCompositeOperation = 'source-over';
-
-  // Towards the floor and the far ends the wall falls into shadow.
-  const shade = c.createLinearGradient(0, 560, 0, 1024);
-  shade.addColorStop(0, 'rgba(5, 5, 7, 0)');
-  shade.addColorStop(0.75, 'rgba(5, 5, 7, 0.86)');
-  shade.addColorStop(1, 'rgba(5, 5, 7, 0.94)');
-  c.fillStyle = shade;
-  c.fillRect(0, 560, 2048, 464);
-  return texture(element);
-}
-
-/** Rows of round holes: the vent across the back of the studio box. */
-export function ventTexture(width: number, height: number) {
-  const w = 1024;
-  const h = Math.round((height / width) * w);
-  const { element, context: c } = canvas(w, h);
-  c.fillStyle = '#fff';
-  c.fillRect(0, 0, w, h);
-  const pitch = w / 40;
-  const rise = pitch * 0.866;
-  const rows = Math.floor(h / rise);
-  for (let row = 0; row < rows; row++) {
-    const y = (h - (rows - 1) * rise) / 2 + row * rise;
-    const count = row % 2 ? 39 : 40;
-    for (let i = 0; i < count; i++) {
-      const x = (w - (count - 1) * pitch) / 2 + i * pitch;
-      c.fillStyle = '#050506';
-      c.beginPath();
-      c.arc(x, y, pitch * 0.3, 0, Math.PI * 2);
-      c.fill();
-    }
-  }
   return texture(element);
 }
 
@@ -471,4 +238,34 @@ export function studioEnvironment(renderer: THREE.WebGLRenderer) {
   room.geometry.dispose();
   materials.forEach((material) => material.dispose());
   return target;
+}
+
+/** Lowers the resolution, then calls `last`, while frames keep coming in late. */
+export function pace(
+  renderer: THREE.WebGLRenderer,
+  resize: () => void,
+  last: () => void,
+) {
+  let frames = 0;
+  let sum = 0;
+  let slow = 0;
+  let lean = false;
+  return (dt: number) => {
+    if (dt > 0.25) return;
+    frames += 1;
+    sum += dt;
+    if (sum < 0.6) return;
+    slow = frames / sum < 50 ? slow + 1 : 0;
+    frames = sum = 0;
+    if (slow < 3) return;
+    slow = 0;
+    const ratio = renderer.getPixelRatio();
+    if (ratio > 1) {
+      renderer.setPixelRatio(Math.max(1, ratio - 0.35));
+      resize();
+    } else if (!lean) {
+      lean = true;
+      last();
+    }
+  };
 }

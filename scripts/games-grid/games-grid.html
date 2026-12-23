@@ -1,0 +1,563 @@
+<!doctype html>
+<!-- A stand-in for the DB Games Grid: its real features, with invented games. Rendered to public/img/db-games-grid.jpg by scripts/generate-games-grid.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Bungee&family=Limelight&family=Monoton&family=Righteous&family=Rye&family=Shrikhand&family=Abril+Fatface&family=Chango&family=Black+Ops+One&family=Audiowide&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --panel: #161c28;
+        --line: #232b3a;
+        --ink: #f2f5fa;
+        --quiet: #93a0b5;
+        --blue: #459fe0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1424px;
+        height: 894px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          500 14px/1.2 Archivo,
+          sans-serif;
+        padding: 0 26px;
+      }
+      header,
+      .bar,
+      .head,
+      .chips,
+      .row,
+      .banners {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        height: 62px;
+        gap: 34px;
+        font-size: 15px;
+        color: var(--quiet);
+      }
+      header img {
+        width: 150px;
+        margin-left: -2px;
+      }
+      header b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      header .me {
+        margin-left: auto;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        color: var(--ink);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .me i {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--blue);
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-size: 13px;
+        color: #06101a;
+      }
+      .banners {
+        gap: 16px;
+      }
+      .banner {
+        position: relative;
+        flex: 1;
+        height: 168px;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .banner > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .banner div {
+        position: relative;
+        padding: 20px 22px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .banner h2 {
+        font-weight: 700;
+        font-stretch: 118%;
+        font-size: 26px;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        max-width: 9.2em;
+      }
+      .banner p {
+        margin-top: 8px;
+        font-size: 14px;
+        opacity: 0.84;
+      }
+      .banner span {
+        margin-top: auto;
+        padding: 9px 16px;
+        border-radius: 8px;
+        background: #fff;
+        color: #0b0f17;
+        font-weight: 700;
+        font-size: 13.5px;
+      }
+      .bar {
+        margin-top: 16px;
+        gap: 10px;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 10px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        color: var(--quiet);
+      }
+      .chips {
+        gap: 8px;
+      }
+      .chip {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        height: 40px;
+        padding: 0 15px;
+        border-radius: 10px;
+        background: var(--panel);
+        color: #cfd7e4;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .chip.on {
+        background: var(--blue);
+        color: #06101a;
+      }
+      svg.i {
+        width: 17px;
+        height: 17px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .head {
+        margin: 18px 0 11px;
+      }
+      .head h3 {
+        font-weight: 700;
+        font-stretch: 116%;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+      .head a {
+        margin-left: auto;
+        color: var(--blue);
+        font-weight: 600;
+      }
+      .head button {
+        width: 30px;
+        height: 30px;
+        margin-left: 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+      }
+      .head a + button {
+        margin-left: 18px;
+        color: #566277;
+      }
+      .row {
+        gap: 16px;
+      }
+      .tile {
+        position: relative;
+        width: 215.3px;
+        height: 280px;
+        border-radius: 12px;
+        overflow: hidden;
+        flex: none;
+      }
+      .tile > .art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .tag {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        padding: 5px 9px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 11.5px;
+        background: #1fc98b;
+        color: #032016;
+      }
+      .tag.x {
+        background: #fff;
+        color: #0b0f17;
+      }
+      .tag.live {
+        background: #f0413e;
+        color: #fff;
+      }
+      .fav {
+        position: absolute;
+        right: 9px;
+        top: 9px;
+        width: 31px;
+        height: 31px;
+        border-radius: 50%;
+        background: rgb(6 9 15 / 0.62);
+        display: grid;
+        place-items: center;
+      }
+      .fav.on svg {
+        fill: #ff5470;
+        stroke: #ff5470;
+      }
+      .foot {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 26px 11px 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-size: 12.5px;
+        font-weight: 600;
+        background: linear-gradient(0deg, rgb(5 7 12 / 0.88) 30%, transparent);
+        font-variant-numeric: tabular-nums;
+      }
+      .foot div {
+        white-space: nowrap;
+      }
+      .foot svg {
+        width: 15px;
+        height: 15px;
+        vertical-align: -3px;
+      }
+      .foot .info {
+        width: 19px;
+        height: 19px;
+      }
+      .last {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      .last i {
+        min-width: 24px;
+        padding: 0 4px;
+        white-space: nowrap;
+        height: 21px;
+        border-radius: 4px;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 12px;
+        background: #1c2230;
+      }
+      .last .r {
+        background: #d8303a;
+      }
+      .last .z {
+        background: #17935c;
+      }
+      .pot {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        top: 160px;
+        padding: 8px 0 7px;
+        border-radius: 8px;
+        text-align: center;
+        background: rgb(5 7 12 / 0.8);
+        border: 1px solid #f3c35255;
+        color: #ffd772;
+        font-weight: 700;
+        font-stretch: 112%;
+        font-size: 17px;
+        font-variant-numeric: tabular-nums;
+      }
+      .title {
+        position: absolute;
+        left: 0;
+        bottom: 28px;
+        width: 100%;
+      }
+      .live .title {
+        bottom: 56px;
+      }
+      .tag,
+      .fav {
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      import { logo, render } from './art.js';
+
+      const FONTS = [
+        'Limelight',
+        'Abril Fatface',
+        'Shrikhand',
+        'Chango',
+        'Audiowide',
+        'Righteous',
+      ];
+      await Promise.all([
+        ...FONTS.map((f) => document.fonts.load(`40px "${f}"`)),
+        document.fonts.load('700 40px Archivo'),
+        document.fonts.load('800 40px Archivo'),
+      ]);
+      const i = {
+        search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+        heart:
+          '<path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/>',
+        clock:
+          '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',
+        left: '<path d="M14.500 6l-6 6 6 6"/>',
+        right: '<path d="M9.500 6l6 6-6 6"/>',
+        down: '<path d="M6 9.500l6 6 6-6"/>',
+        people:
+          '<circle cx="9" cy="9" r="3.500"/><path d="M3 19c.500-4 3-5.500 6-5.500s5.500 1.500 6 5.500M16 6a3.500 3.500 0 0 1 0 6.500M18 14c2 .700 3 2.300 3.300 5"/>',
+        info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.100"/>',
+        live: '<circle cx="12" cy="12" r="3"/><path d="M6.500 6.500a8 8 0 0 0 0 11M17.500 6.500a8 8 0 0 1 0 11"/>',
+      };
+      const icon = (n, c = '') =>
+        `<svg class="i ${c}" viewBox="0 0 24 24">${i[n]}</svg>`;
+      const tile = ({
+        art,
+        at,
+        size,
+        title,
+        tag,
+        cls = '',
+        fav,
+        live,
+        pot,
+        by = '',
+      }) =>
+        `<div class="tile ${live ? 'live' : ''}"><img class="art" src="${render(art, 215, 280, { at, size })}" alt="" />${tag ? `<span class="tag ${cls}">${tag}</span>` : ''}<span class="fav ${fav ? 'on' : ''}">${icon('heart')}</span>${pot ? `<div class="pot">${pot}</div>` : ''}<div class="foot"><div>${live ? `<div class="last">${live.last.map((n) => `<i class="${n[1] ?? ''}">${n[0]}</i>`).join('')}</div>` : ''}${live ? live.limits : by}</div><div>${live ? `${icon('people')} ${live.players}` : icon('info', 'info')}</div></div>${title ? `<img class="title" src="${title}" alt="" />` : ''}</div>`;
+      const gilt = ['#fff3c4', '#b8690f'];
+      const chrome = ['#ffffff', '#7f93b8'];
+      const first = [
+        {
+          art: 'roulette',
+          at: [0, 0.78],
+          size: 1.12,
+          tag: 'Live',
+          cls: 'live',
+          fav: 1,
+          live: {
+            last: [['17', 'r'], ['8'], ['0', 'z'], ['23', 'r'], ['31']],
+            limits: '€1 – €5,000',
+            players: 214,
+          },
+          title: logo(
+            [
+              ['Harbour', 27, 5],
+              ['ROULETTE', 36],
+            ],
+            'Limelight',
+            ['#fffbe8', '#f2b53a'],
+            gilt,
+            '#1c0d04',
+            '#000',
+          ),
+        },
+        {
+          art: 'blackjack',
+          at: [0, 0.72],
+          size: 1.06,
+          tag: 'Live',
+          cls: 'live',
+          live: {
+            last: [['7 seats'], ['2 free', 'z']],
+            limits: '€5 – €2,500',
+            players: 96,
+          },
+          title: logo(
+            [
+              ['Blackjack', 38, 5],
+              ['on Seven', 26],
+            ],
+            'Abril Fatface',
+            ['#ffffff', '#9cc4ff'],
+            gilt,
+            '#040a24',
+            '#000',
+          ),
+        },
+        {
+          art: 'lanterns',
+          at: [0, 0.72],
+          size: 0.98,
+          tag: 'New',
+          by: 'Paper Kite Games',
+          title: logo(
+            [
+              ['Paper', 32, -4],
+              ['Lanterns', 38, -5],
+            ],
+            'Shrikhand',
+            ['#fff6c8', '#ff8a1e'],
+            gilt,
+            '#3a0508',
+            '#200',
+          ),
+        },
+        {
+          art: 'octopus',
+          at: [0, 0.68],
+          size: 0.98,
+          fav: 1,
+          by: 'Tin Whistle',
+          title: logo(
+            [
+              ['Octopus', 32, 5],
+              ['BANK', 40],
+            ],
+            'Chango',
+            ['#ffffff', '#ff9cf0'],
+            gilt,
+            '#22044a',
+            '#003',
+          ),
+        },
+        {
+          art: 'comet',
+          at: [0, 0.6],
+          size: 1.05,
+          tag: 'New',
+          by: 'Slow Orbit',
+          title: logo(
+            [
+              ['COMET', 38],
+              ['NINE', 38],
+            ],
+            'Audiowide',
+            ['#ffffff', '#ffae4a'],
+            chrome,
+            '#0c0838',
+            '#006',
+          ),
+        },
+        {
+          art: 'orchard',
+          at: [0, 0.72],
+          size: 0.98,
+          tag: 'Exclusive',
+          cls: 'x',
+          by: 'Paper Kite Games',
+          title: logo(
+            [
+              ['Glass', 38, -4],
+              ['Orchard', 40, 4],
+            ],
+            'Righteous',
+            ['#ffffff', '#7dffc0'],
+            gilt,
+            '#02261a',
+            '#010',
+          ),
+        },
+      ];
+      const second = [
+        {
+          art: 'lighthouse',
+          at: [0, 1.02],
+          size: 0.9,
+          fav: 1,
+          pot: '€48,215.30',
+        },
+        {
+          art: 'crab',
+          at: [0, 0.98],
+          size: 0.82,
+          tag: 'Exclusive',
+          cls: 'x',
+          pot: '€12,904.75',
+        },
+        { art: 'moth', at: [0, 1.0], size: 0.9, pot: '€7,338.10' },
+        {
+          art: 'vault',
+          at: [0, 1.02],
+          size: 0.78,
+          tag: 'New',
+          pot: '€126,480.00',
+        },
+        { art: 'train', at: [0, 0.95], size: 0.84, pot: '€3,051.95' },
+        { art: 'dice', at: [0, 0.95], size: 0.86, fav: 1, pot: '€19,667.40' },
+      ];
+      const banner = (art, at, size, h, p, b) =>
+        `<div class="banner"><img src="${render(art, 446, 168, { at, size, k: 3 })}" alt="" /><div><h2>${h}</h2><p>${p}</p><span>${b}</span></div></div>`;
+      const chips = [
+        ['New', '', 1],
+        ['Favourites', 'heart'],
+        ['Recently played', 'clock'],
+        ['Live', 'live'],
+        ['Jackpots'],
+        ['Slots'],
+        ['Roulette'],
+        ['Blackjack'],
+        ['Bingo'],
+      ];
+      const head = (name, count) =>
+        `<div class="head"><h3>${name}</h3><a>See all ${count}</a><button>${icon('left')}</button><button>${icon('right')}</button></div>`;
+      document.body.innerHTML = `
+        <header><img src="digitalbeat.png" alt="" /><b>Casino</b><span>Live casino</span><span>Promotions</span><div class="me">€1,250.00 <i>JV</i></div></header>
+        <div class="banners">
+          ${banner('lighthouse', [3.4, -0.1], 1.35, 'Hold on for the Levante', 'The wind jackpot is up', 'Play now')}
+          ${banner('roulette', [3.7, -0.2], 1.75, 'A seat at every table', '38 live tables open', 'Join a table')}
+          ${banner('lanterns', [3.5, 0.1], 1.35, 'Twelve new games', 'Added this week', 'See them all')}
+        </div>
+        <div class="bar"><div class="field" style="width: 232px">${icon('search')}Search 1,204 games</div><div class="field" style="color: #cfd7e4; font-weight: 600">All studios ${icon('down')}</div><div class="chips">${chips.map(([n, ic, on]) => `<span class="chip ${on ? 'on' : ''}">${ic ? icon(ic) : ''}${n}</span>`).join('')}</div></div>
+        ${head('New', 33)}
+        <div class="row">${first.map(tile).join('')}</div>
+        ${head('Jackpots', 12)}
+        <div class="row">${second.map(tile).join('')}</div>`;
+      await Promise.all([...document.images].map((image) => image.decode()));
+      document.body.dataset.ready = '';
+    </script>
+  </body>
+</html>

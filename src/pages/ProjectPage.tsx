@@ -1,136 +1,107 @@
 import { track } from '@vercel/analytics/react';
-import { useEffect, type CSSProperties } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { Split } from '../components/Motion/Motion';
 import Page from '../components/Page/Page';
 import ProjectPicture from '../components/ProjectPicture/ProjectPicture';
 import { getProject, projects } from '../content/projects';
-import { experience, paletteFromVar } from '../experience/store';
 
+/**
+ * One project: its object with what it is, the picture at full size, how it
+ * was made with the object seen from another angle, and the next one.
+ */
 export default function ProjectPage() {
   const { slug } = useParams();
   const project = getProject(slug);
-  const color = project?.color;
+  if (!project) return <Navigate to="/not-found" replace />;
 
-  // The scene behind the page follows the project.
-  useEffect(() => {
-    if (!color) return;
-    experience.tint = paletteFromVar(color);
-    // The monitor in the scene behind the page shows this project.
-    experience.project = Math.max(
-      projects.findIndex((item) => item.slug === slug),
-      0,
-    );
-    return () => {
-      experience.tint = null;
-    };
-  }, [color, slug]);
-
-  if (!project) {
-    return <Navigate to="/not-found" replace />;
-  }
-
-  const currentIndex = projects.findIndex((item) => item.slug === project.slug);
-  const nextProject = projects[(currentIndex + 1) % projects.length];
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const side = project.right ? 'right' : '';
 
   return (
-    <Page>
-      <article
-        className="case"
-        style={{ '--accent': project.color } as CSSProperties}
-      >
-        <div className="wrap">
-          <header className="case__head">
-            <p className="eyebrow" data-reveal>
-              {project.year}
-            </p>
-            <h1 className="display case__title" data-split>
-              <Split>{project.title}</Split>
-            </h1>
-            <p className="case__stack" data-reveal>
-              {project.stack.join(' · ')}
-            </p>
-          </header>
-
-          <div className="case__intro" data-reveal>
-            <p>{project.intro}</p>
-            {project.links.length > 0 && (
-              <p className="case__links">
-                {project.links.map((link) => (
-                  <a
-                    key={link.href}
-                    className="button button--small"
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      track('Open project link', { project: project.slug })
-                    }
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </p>
-            )}
+    <Page slug={project.slug} key={project.slug}>
+      <article>
+        <section className={side} data-stop={project.slug} data-pose="front">
+          <div className="card">
+            <div className="text">
+              <h1>{project.title}</h1>
+              <p>{project.intro}</p>
+              {project.links.length > 0 && (
+                <p className="links">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() =>
+                        track('Open project link', { project: project.slug })
+                      }
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </p>
+              )}
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* Wide pictures run edge to edge; small ones sit on the project's
-            colour. Either way the frame opens out as it is scrolled to. */}
-        <figure
-          className={`figure${project.compact ? ' figure--compact' : ''}`}
-          data-slug={project.slug}
-        >
-          <div
-            className="figure__frame"
-            data-expand
-            style={
-              {
-                '--mat': project.color,
-                viewTransitionName: `shot-${project.slug}`,
-              } as CSSProperties
-            }
-          >
-            <ProjectPicture
-              src={project.image}
-              fallback={project.fallbackImage}
-              alt={project.imageAlt}
-              eager
-            />
-          </div>
+        <figure className={project.compact ? 'shot shot--small' : 'shot'}>
+          <ProjectPicture
+            src={project.image}
+            fallback={project.fallbackImage}
+            alt={project.imageAlt}
+            eager
+          />
           {project.imageCaption && (
-            <figcaption className="wrap muted">
-              {project.imageCaption}
-            </figcaption>
+            <figcaption>{project.imageCaption}</figcaption>
           )}
         </figure>
 
-        <div className="wrap case__sections">
-          {project.sections.map((section) => (
-            <section
-              className="case__section"
-              key={section.heading}
-              data-reveal
-            >
-              <h2>{section.heading}</h2>
-              <p>{section.text}</p>
-            </section>
-          ))}
+        <div
+          className={`reading ${side}`}
+          data-stop={project.slug}
+          data-pose="turn"
+        >
+          <div className="text">
+            <ul className="rows">
+              <li>
+                <span>When</span>
+                <span>{project.year}</span>
+              </li>
+              <li>
+                <span>Made with</span>
+                <span>{project.stack.join(', ')}</span>
+              </li>
+            </ul>
+            {project.sections.map((section) => (
+              <section key={section.heading}>
+                <h2>{section.heading}</h2>
+                <p>{section.text}</p>
+              </section>
+            ))}
+          </div>
         </div>
       </article>
 
-      <nav className="next wrap" aria-label="More work">
-        <Link
-          className="next__project"
-          to={`/work/${nextProject.slug}/`}
-          viewTransition
-        >
-          <span className="next__title">Next: {nextProject.title} →</span>
-        </Link>
-        <Link to="/" viewTransition>
-          All work
-        </Link>
-      </nav>
+      <section
+        className={next.right ? 'right' : undefined}
+        data-stop={next.slug}
+        data-pose="front"
+        aria-label="Next project"
+      >
+        <div className="card">
+          <div className="text">
+            <h2>{next.title}</h2>
+            <p>{next.line}</p>
+            <p className="go">
+              <Link
+                to={`/work/${next.slug}/`}
+                aria-label={`See how it’s made: ${next.title}`}
+              >
+                See how it’s made
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
     </Page>
   );
 }

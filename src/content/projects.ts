@@ -13,10 +13,8 @@ export interface Project {
   fallbackImage: string;
   imageAlt: string;
   imageCaption?: string;
-  /** Background behind the screenshot in the gallery and case study. */
-  color: string;
-  /** How the project appears in the homepage gallery; omitted means a text row. */
-  layout?: 'wide' | 'half';
+  /** Its object stands on the right of the desk, and so do its words. */
+  right?: boolean;
   /** Show the screenshot at its own size instead of stretching it to fit. */
   compact?: boolean;
   stack: string[];
@@ -36,11 +34,9 @@ export const projects: Project[] = [
     image: '/img/db-games-grid.webp',
     fallbackImage: '/img/db-games-grid.jpg',
     imageAlt:
-      'Casino page with three promotion banners, a row of category filters and a grid of game tiles',
+      'Casino page with three promotion banners, search, studio and category filters, a row of new games with live tables, and a row of jackpots',
     imageCaption:
-      'The Hard Rock Bet Mexico casino on 22 September 2026, without the portal header. The grid is my work; the game art belongs to the studios.',
-    color: 'var(--blue)',
-    layout: 'wide',
+      'A mock-up with the grid’s real features. The games and studios are invented.',
     stack: [
       'TypeScript',
       'Web Components',
@@ -71,7 +67,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'What I can’t show',
-        text: 'The code, client data and contracts are private, so this page only uses the public site.',
+        text: 'The code, client data and contracts are private, so the picture above is a mock-up and not a client’s site.',
       },
     ],
   },
@@ -82,14 +78,11 @@ export const projects: Project[] = [
     line: 'A dark-fantasy action roguelite, built in the open on YouTube.',
     intro:
       'Writ in Water is a small 2D action roguelite for PC: dark fantasy, moonlit pixel art, sword combat one room at a time, and builds that change how you fight. I’m making it in Godot and telling the story of how on my YouTube channel, in Spanish.',
-    image: '/img/writ-in-water.png',
-    fallbackImage: '/img/writ-in-water.png',
+    image: '/img/writ-in-water.webp',
+    fallbackImage: '/img/writ-in-water.jpg',
     imageAlt:
-      'Pixel-art key art: a pale mask lying among the roots of a dark, moonlit forest',
-    imageCaption:
-      'The title key art, drawn at the game’s own 320 × 180 resolution.',
-    color: 'var(--coral)',
-    layout: 'wide',
+      'Steam capsule: a hooded violet knight resting on a sword, beside the title Writ in Water in blue lettering',
+    imageCaption: 'The Steam capsule, by Jere, the game’s pixel artist.',
     stack: ['Godot 4', 'GDScript', 'Pixel art', 'Python tooling'],
     links: [
       {
@@ -118,6 +111,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'el-impostor',
+    right: true,
     title: 'El Impostor',
     year: '2025',
     line: 'A party game for 3 to 16 friends, played on their phones.',
@@ -127,8 +121,6 @@ export const projects: Project[] = [
     fallbackImage: '/img/el-impostor.jpg',
     imageAlt:
       'El Impostor home screen: a chunky white logo on a violet background, “Todos reciben la misma palabra menos el impostor”, and buttons to create a room or join with a code',
-    color: 'var(--mustard)',
-    layout: 'half',
     stack: [
       'React',
       'Vite',
@@ -160,6 +152,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nosotros',
+    right: true,
     title: 'Nosotros',
     year: '2025',
     line: 'A private app for two: shared calendar, photos and lists.',
@@ -169,8 +162,6 @@ export const projects: Project[] = [
     fallbackImage: '/img/nosotros.png',
     imageAlt:
       'Nosotros illustration: two chinchillas, one with a flower and one with a bow tie',
-    color: 'var(--pink)',
-    layout: 'half',
     compact: true,
     stack: ['Next.js', 'React', 'Node.js', 'PostgreSQL', 'Drizzle', 'Zod'],
     links: [
@@ -191,38 +182,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'gym-recomp',
-    title: 'Gym Recomp',
-    year: '2026',
-    line: 'A native iPhone app for my own training plan, with no backend and no account.',
-    intro:
-      'Gym Recomp is a private iPhone app for my own training plan. It is native Swift: SwiftUI for the interface, SwiftData for storage, and HealthKit to read and write workouts. Everything stays on the phone.',
-    image: '/img/gym-recomp.webp',
-    fallbackImage: '/img/gym-recomp.png',
-    imageAlt:
-      'Gym Recomp app icon: a barbell under a rising blue bar chart, with a heartbeat line beneath',
-    imageCaption:
-      'The app icon. The app itself is private, so there is no link.',
-    color: 'var(--text)',
-    compact: true,
-    stack: ['Swift', 'SwiftUI', 'SwiftData', 'HealthKit'],
-    links: [],
-    sections: [
-      {
-        heading: 'One tap per set',
-        text: 'A workout runs on one screen with a total timer and a rest timer. Each set is a single tap, filled in from the last time, with quick changes for reps, weight and effort, and an undo.',
-      },
-      {
-        heading: 'Apple Health',
-        text: 'It reads cycling workouts, active energy, heart rate and body mass from HealthKit, and writes strength workouts back. If permission is denied it says so and carries on with manual check-ins.',
-      },
-      {
-        heading: 'Progression',
-        text: 'For each exercise it shows the last performance, a suggested next step, the best weight and reps, and an estimated one-rep max.',
-      },
-    ],
-  },
-  {
     slug: 'morrow-lab',
     title: 'Morrow Lab',
     year: '2026',
@@ -235,7 +194,6 @@ export const projects: Project[] = [
       'Morrow Lab workspace: a ticket on the left, a code editor in the middle, a live preview of a landing page on the right and a checks panel below',
     imageCaption:
       'The first exercise. The lab is private, so there is no link.',
-    color: 'var(--blue)',
     stack: ['React', 'Vite', 'CodeMirror', 'Cloudflare D1', 'Drizzle'],
     links: [],
     sections: [
@@ -263,7 +221,6 @@ export const projects: Project[] = [
     image: '/img/lineup.avif',
     fallbackImage: '/img/lineup.jpg',
     imageAlt: 'LineUp dashboard with a task list and a focus timer',
-    color: 'var(--violet)',
     stack: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS'],
     links: [
       { label: 'Open the prototype', href: 'https://lineupai.vercel.app/' },
@@ -291,7 +248,6 @@ export const projects: Project[] = [
     imageAlt:
       'iCloud Passwords+ popup in light mode: a blurred strong password with a Copy button, three saved accounts and a “Use Strong Password” link',
     imageCaption: 'The popup in light mode. The accounts are examples.',
-    color: 'var(--teal)',
     compact: true,
     stack: ['JavaScript', 'Chrome extensions', 'Native messaging', 'Node.js'],
     links: [
