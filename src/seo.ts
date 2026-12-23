@@ -60,7 +60,6 @@ export function getStructuredDataForPath(url: string) {
     url: `${site.url}/`,
     image: `${site.url}/img/pfp.jpg`,
     jobTitle: site.role,
-    email: `mailto:${site.email}`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: site.location,
