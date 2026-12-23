@@ -77,7 +77,7 @@ export default function HomePage() {
             <p>
               I studied web application development, finished in 2024 with a
               9.8/10 and joined DigitalBeat the same year. Outside work I’m
-              making a roguelite,{' '}
+              making a roguelike,{' '}
               <a href={youtube.href}>in the open on YouTube</a>.
             </p>
             <ul className="rows">

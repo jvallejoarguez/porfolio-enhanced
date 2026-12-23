@@ -75,9 +75,9 @@ export const projects: Project[] = [
     slug: 'writ-in-water',
     title: 'Writ in Water',
     year: '2026 – now',
-    line: 'A dark-fantasy action roguelite, built in the open on YouTube.',
+    line: 'A dark-fantasy action roguelike, built in the open on YouTube.',
     intro:
-      'Writ in Water is a small 2D action roguelite for PC: dark fantasy, moonlit pixel art, sword combat one room at a time, and builds that change how you fight. I’m making it in Godot and telling the story of how on my YouTube channel, in Spanish.',
+      'Writ in Water is a small 2D action roguelike for PC: dark fantasy, moonlit pixel art, sword combat one room at a time, and builds that change how you fight. I’m making it in Godot and telling the story of how on my YouTube channel, in Spanish.',
     image: '/img/writ-in-water.webp',
     fallbackImage: '/img/writ-in-water.jpg',
     imageAlt:
