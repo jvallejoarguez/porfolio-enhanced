@@ -26,47 +26,47 @@ function applySeo(html, seo) {
       `<title>${escapeAttribute(seo.title)}</title>`,
     )
     .replace(
-      /<meta name="description" content=".*?"\s*\/>/s,
+      /<meta\s+name="description"\s+content=".*?"\s*\/>/s,
       `<meta name="description" content="${escapeAttribute(seo.description)}" />`,
     )
     .replace(
-      /<link rel="canonical" href=".*?"\s*\/>/s,
+      /<link\s+rel="canonical"\s+href=".*?"\s*\/>/s,
       `<link rel="canonical" href="${escapeAttribute(seo.canonical)}" />`,
     )
     .replace(
-      /<meta property="og:type" content=".*?"\s*\/>/s,
+      /<meta\s+property="og:type"\s+content=".*?"\s*\/>/s,
       `<meta property="og:type" content="${seo.type}" />`,
     )
     .replace(
-      /<meta property="og:title" content=".*?"\s*\/>/s,
+      /<meta\s+property="og:title"\s+content=".*?"\s*\/>/s,
       `<meta property="og:title" content="${escapeAttribute(seo.title)}" />`,
     )
     .replace(
-      /<meta property="og:description" content=".*?"\s*\/>/s,
+      /<meta\s+property="og:description"\s+content=".*?"\s*\/>/s,
       `<meta property="og:description" content="${escapeAttribute(seo.description)}" />`,
     )
     .replace(
-      /<meta property="og:image" content=".*?"\s*\/>/s,
+      /<meta\s+property="og:image"\s+content=".*?"\s*\/>/s,
       `<meta property="og:image" content="${escapeAttribute(seo.image)}" />`,
     )
     .replace(
-      /<meta property="og:url" content=".*?"\s*\/>/s,
+      /<meta\s+property="og:url"\s+content=".*?"\s*\/>/s,
       `<meta property="og:url" content="${escapeAttribute(seo.canonical)}" />`,
     )
     .replace(
-      /<meta name="twitter:title" content=".*?"\s*\/>/s,
+      /<meta\s+name="twitter:title"\s+content=".*?"\s*\/>/s,
       `<meta name="twitter:title" content="${escapeAttribute(seo.title)}" />`,
     )
     .replace(
-      /<meta name="twitter:description" content=".*?"\s*\/>/s,
+      /<meta\s+name="twitter:description"\s+content=".*?"\s*\/>/s,
       `<meta name="twitter:description" content="${escapeAttribute(seo.description)}" />`,
     )
     .replace(
-      /<meta name="twitter:image" content=".*?"\s*\/>/s,
+      /<meta\s+name="twitter:image"\s+content=".*?"\s*\/>/s,
       `<meta name="twitter:image" content="${escapeAttribute(seo.image)}" />`,
     )
     .replace(
-      /<meta name="robots" content=".*?"\s*\/>/s,
+      /<meta\s+name="robots"\s+content=".*?"\s*\/>/s,
       seo.noindex
         ? '<meta name="robots" content="noindex" />'
         : '<meta name="robots" content="index, follow, max-image-preview:large" />',
